@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+  }
+}
+
+@layer utilities {
+  .chorus-comment-bg {
+    background: linear-gradient(135deg, rgba(237, 233, 254, 0.6) 0%, rgba(245, 243, 255, 0.8) 100%);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+  }
+
+  .dark .chorus-comment-bg {
+    background: linear-gradient(135deg, rgba(46, 16, 101, 0.4) 0%, rgba(30, 27, 75, 0.5) 100%);
+    border: 1px solid rgba(109, 40, 217, 0.3);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Smooth fade for persona comment swap */
+.persona-fade-enter {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.persona-fade-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+/* Thread shift animation */
+@keyframes slideUp {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-12px) scale(0.98); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.thread-exit {
+  animation: slideUp 0.35s ease forwards;
+}
+
+.thread-enter {
+  animation: slideDown 0.4s ease 0.2s both;
+}
+
+/* Panel slide-up */
+@keyframes panelUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes panelRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.panel-slide-up {
+  animation: panelUp 0.3s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.panel-slide-right {
+  animation: panelRight 0.3s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+/* Onboarding swipe */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.45s ease forwards;
+}
+
+/* Pulse ring for active persona */
+@keyframes ringPulse {
+  0%, 100% { box-shadow: 0 0 0 0 currentColor; }
+  50% { box-shadow: 0 0 0 3px currentColor; }
+}
